@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+  The page Scalingo's router shows while the app has no web container running.
+  The router fetches it from a URL in an environment variable
+  and serves it on its own, while the app's domain is down,
+  so it carries everything inline: CSS, the logo, no {% static %} paths.
+  .github/workflows/maintenance-page.yml publishes it to GitHub Pages.
+  The colors follow Pico's defaults, as in templates/base.html.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Down for maintenance - Prompt Wars</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2311191f'/%3E%3Cpath d='M10 14h26a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H22l-8 7v-7h-4a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z' fill='%2374aaff'/%3E%3Cpath d='M28 26h26a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-4v7l-8-7H28a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6z' fill='%23ff8f4d' stroke='%2311191f' stroke-width='3'/%3E%3C/svg%3E">
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #fff;
+        --fg: #373c44;
+        --heading: #2d3138;
+        --muted: #646b79;
+        --link: #0172ad;
+        --card: #fbfcfc;
+        --border: #e7eaf0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #13171f;
+          --fg: #c2c7d0;
+          --heading: #f0f1f3;
+          --muted: #8891a4;
+          --link: #01aaff;
+          --card: #181c25;
+          --border: #2a3140;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, Helvetica, Arial, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.5;
+      }
+      main {
+        max-width: 32rem;
+        padding: 2rem;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        text-align: center;
+      }
+      h1 {
+        margin: 1rem 0 0.75rem;
+        color: var(--heading);
+        font-size: 1.75rem;
+        line-height: 1.2;
+      }
+      p {
+        margin: 0 0 0.75rem;
+      }
+      p:last-child {
+        margin-bottom: 0;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 0.9375rem;
+      }
+      a {
+        color: var(--link);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#11191f"/>
+        <path d="M10 14h26a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H22l-8 7v-7h-4a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#74aaff"/>
+        <path d="M28 26h26a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-4v7l-8-7H28a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6z" fill="#ff8f4d" stroke="#11191f" stroke-width="3"/>
+      </svg>
+      <h1>Prompt Wars is down for maintenance</h1>
+      <p>We'll be back shortly.
+        Your prompts and their ratings are safe;
+        battles pick up where they left off.</p>
+      <p class="muted">Meanwhile, the
+        <a href="https://github.com/SupraSummus/prompt-wars">source code</a>
+        is open on GitHub.</p>
+    </main>
+  </body>
+</html>
